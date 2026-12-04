@@ -5275,5 +5275,35 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 
 <script src="/assets/js/ana-lead-form.js" defer></script>
+<script id="home-quick-contact">
+(function () {
+  var mobile = window.matchMedia("(max-width: 767px)");
+  var header = document.getElementById("masthead");
+  if (!header) return;
+
+  header.addEventListener("click", function (event) {
+    if (!mobile.matches || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var link = event.target.closest('a[href="/#contato"]');
+    var section = document.getElementById("contato");
+    if (!link || !section) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    var toggle = header.querySelector(".hfe-nav-menu__toggle.hfe-active-menu");
+    if (toggle) toggle.click();
+    if (window.location.hash !== "#contato") {
+      window.history.pushState(window.history.state, "", "#contato");
+    }
+    var heading = section.querySelector("h2");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    }
+    section.scrollIntoView({ behavior: "instant", block: "start" });
+  }, true);
+})();
+</script>
 </body>
 </html> 
