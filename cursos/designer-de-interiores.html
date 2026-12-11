@@ -9,7 +9,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link href="http://gmpg.org/xfn/11" rel="profile"/>
 <link href="/xmlrpc.php" rel="pingback"/>
-<meta content="noindex, nofollow" name="robots"/>
+<meta content="index, follow" name="robots"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="//fonts.googleapis.com" rel="dns-prefetch"/>
@@ -2517,16 +2517,13 @@ footer.site-footer a:hover,
     }
     </style>
 <!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VRKN7EXC5F"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-VRKN7EXC5F');
-</script>
+
 <link rel='stylesheet' href='/assets/css/elementor-basic.css' media='all' />
 <link rel="stylesheet" href="/assets/css/ana-lead-form.css">
+<link rel="canonical" href="https://www.anainstitutodeeducacao.com.br/cursos/designer-de-interiores.html">
+<link rel="stylesheet" href="/assets/css/ana-accessibility.css">
+<script defer src="/assets/js/ana-consent-analytics.js"></script>
 </head>
 <body class="wp-singular page-template page-template-elementor_header_footer page page-id-517 logged-in admin-bar no-customize-support wp-custom-logo wp-embed-responsive wp-theme-hello-elementor theme-hello-elementor tutor-lms woocommerce-no-js customer-area-active ehf-header ehf-footer ehf-template-hello-elementor ehf-stylesheet-hello-elementor hello-elementor-default elementor-default elementor-template-full-width elementor-kit-6 elementor-page elementor-page-517">
 <script>
@@ -3743,12 +3740,9 @@ var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false
 <script id="elementor-frontend-js" src="/assets/js/frontend.min.js"></script>
 <script id="hello-theme-frontend-js" src="/assets/js/hello-frontend.js"></script>
 <script data-wp-strategy="defer" defer="" fetchpriority="low" id="joinchat-js" src="/assets/js/joinchat.min.js"></script>
-<script id="sourcebuster-js-js" src="/assets/js/sourcebuster.min.js"></script>
-<script id="wc-order-attribution-js-extra">
-var wc_order_attribution = {"params":{"lifetime":1.0000000000000000818030539140313095458623138256371021270751953125e-5,"session":30,"base64":false,"ajaxurl":"/wp-admin/admin-ajax.php","prefix":"wc_order_attribution_","allowTracking":true},"fields":{"source_type":"current.typ","referrer":"current_add.rf","utm_campaign":"current.cmp","utm_source":"current.src","utm_medium":"current.mdm","utm_content":"current.cnt","utm_id":"current.id","utm_term":"current.trm","utm_source_platform":"current.plt","utm_creative_format":"current.fmt","utm_marketing_tactic":"current.tct","session_entry":"current_add.ep","session_start_time":"current_add.fd","session_pages":"session.pgs","session_count":"udata.vst","user_agent":"udata.uag"}};
-//# sourceURL=wc-order-attribution-js-extra
-</script>
-<script id="wc-order-attribution-js" src="/assets/js/order-attribution.min.js"></script>
+
+
+
 <script id="hfe-frontend-js-js" src="/assets/js/frontend.js"></script>
 <script id="wp-util-js-extra">
 var _wpUtilSettings = {"ajax":{"url":"/reforma2026/wp-admin/admin-ajax.php"}};
@@ -4316,6 +4310,7 @@ var wpforms_settings = {"val_required":"Este campo \u00e9 obrigat\u00f3rio.","va
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         } catch (e) {}
+        window.dispatchEvent(new CustomEvent("ana-consent-change", {detail:data}));
 
         // Ocultar banner e modal
         var banner = document.getElementById('ana-lgpd-banner');
