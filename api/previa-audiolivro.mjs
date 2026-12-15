@@ -10,9 +10,13 @@ export default async function handler(req,res){
  res.setHeader('X-Robots-Tag','noindex, nofollow, noarchive');
  res.setHeader('X-Content-Type-Options','nosniff');
  res.setHeader('Referrer-Policy','no-referrer');
- res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; media-src "+origin+"; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+ res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; media-src "+origin+"; form-action 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'");
  if(process.env.VERCEL_ENV!=='preview')return res.status(404).send(page('<p>Prévia indisponível.</p>'));
- if(req.method==='GET')return res.status(200).send(form(''));
+ if(req.method==='GET'){
+   const width=new URL(req.url,'https://preview.invalid').searchParams.get('tela');
+   if(['320','375','390'].includes(width))return res.status(200).send(page('<p>Teste interno em tela de '+width+' px. Não simula o sistema do celular.</p><iframe title="Prévia da área de compras na largura do celular" src="'+ref+'" width="'+width+'" height="680" style="display:block;border:1px solid #c0c9d4;max-width:100%;background:white"></iframe>'));
+   return res.status(200).send(form(''));
+ }
  if(req.method!=='POST')return res.status(405).send(page('<p>Método indisponível.</p>'));
  if(!String(req.headers['content-type']||'').startsWith('application/x-www-form-urlencoded')||Number(req.headers['content-length']||0)>1024)return res.status(400).send(form('Formulário inválido.'));
  let b=req.body;
